@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect("mongodb+srv:")
+mongoose.connect("mongodb+srv://GowthamAbi:Gowtham2212%40@jarvis.sqrcl.mongodb.net/")
   .then(() => console.log("DB Connected"));
 
 app.use("/api/topics", require("./routes/topicRoutes"));

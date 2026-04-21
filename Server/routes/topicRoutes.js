@@ -41,4 +41,33 @@ router.put("/:id/toggle", async (req, res) => {
   res.json(topic);
 });
 
+router.put("/:id/toggle", async (req, res) => {
+  const topic = await Topic.findById(req.params.id);
+
+  const completedProjects = topic.projects.filter(p => p).length;
+
+  if (completedProjects < 5) {
+    return res.status(400).json({
+      msg: "Complete all 5 projects first",
+    });
+  }
+
+  topic.completed = !topic.completed;
+  await topic.save();
+
+  res.json(topic);
+});
+
+router.put("/:id", async (req, res) => {
+  const { name, hrs } = req.body;
+
+  const updated = await Topic.findByIdAndUpdate(
+    req.params.id,
+    { name, hrs },
+    { new: true }
+  );
+
+  res.json(updated);
+});
+
 module.exports = router;
